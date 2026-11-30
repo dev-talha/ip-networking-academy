@@ -1,0 +1,25 @@
+services:
+  ip-academy:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ip-academy
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:18097:3000"
+    env_file:
+      - .env
+    networks:
+      - infra_postgres_net
+      - infra_redis_net
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000/api/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+networks:
+  infra_postgres_net:
+    external: true
+  infra_redis_net:
+    external: true
